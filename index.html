@@ -32,91 +32,64 @@
       width: 126px; height: 37px; background: #000;
       border-radius: 0 0 20px 20px; z-index: 10;
     }
-    .screen {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .header {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      padding: 58px 22px 0; flex-shrink: 0;
-    }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(255,255,255,0.07);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+    .screen { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; }
+    .header { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 58px 22px 0; flex-shrink: 0; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .icon-btn svg { width: 15px; height: 15px; stroke: #9B9FA6; stroke-width: 1.6; fill: none; stroke-linecap: round; }
     .tuning-selector { display: flex; align-items: center; gap: 5px; cursor: pointer; }
     .tuning-name { color: #EBEBEB; font-size: 15px; font-weight: 500; }
     .tuning-caret { color: #696D74; font-size: 9px; margin-top: 1px; }
     .ref-pitch { color: #696D74; font-size: 13px; font-weight: 500; letter-spacing: 0.3px; }
     #gaugeCanvas { flex-shrink: 0; display: block; margin-top: 6px; }
-    .strings {
-      width: 100%; display: flex; justify-content: space-around;
-      padding: 0 20px; flex-shrink: 0; margin-top: 12px;
-    }
-    .str {
-      color: #51545A; font-size: 19px; font-weight: 400;
-      cursor: pointer; padding: 6px 0; letter-spacing: 0.3px;
-      min-width: 36px; text-align: center;
-      transition: color 0.15s, font-size 0.15s, font-weight 0.15s;
-    }
+    .strings { width: 100%; display: flex; justify-content: space-around; padding: 0 20px; flex-shrink: 0; margin-top: 12px; }
+    .str { color: #51545A; font-size: 19px; font-weight: 400; cursor: pointer; padding: 6px 0; letter-spacing: 0.3px; min-width: 36px; text-align: center; transition: color 0.15s, font-size 0.15s, font-weight 0.15s; }
     .str.active { color: #F5F5F5; font-size: 27px; font-weight: 500; }
     .spacer { flex: 1; }
-    .mode {
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
-      padding-bottom: 44px; flex-shrink: 0;
-    }
+    .mode { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 44px; flex-shrink: 0; }
     .mode-row { display: flex; align-items: center; gap: 28px; }
-    .mode-btn {
-      color: #51545A; font-size: 15px; font-weight: 400;
-      cursor: pointer; position: relative; padding-bottom: 4px;
-      transition: color 0.15s;
-    }
+    .mode-btn { color: #51545A; font-size: 15px; font-weight: 400; cursor: pointer; position: relative; padding-bottom: 4px; transition: color 0.15s; }
     .mode-btn.active { color: #EBEBEB; font-weight: 500; }
-    .mode-btn.active::after {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-      height: 1.5px; background: #EBEBEB; border-radius: 1px;
-    }
-    .arrow-btn {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(255,255,255,0.07);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+    .mode-btn.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1.5px; background: #EBEBEB; border-radius: 1px; }
+    .arrow-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .arrow-btn svg { width: 16px; height: 16px; stroke: #8A8E95; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .dev {
-      width: 390px; background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.09); border-radius: 18px;
-      padding: 18px 20px; flex-shrink: 0;
-    }
+    .dev { width: 390px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 18px 20px; flex-shrink: 0; }
     .dev-title { color: rgba(255,255,255,0.22); font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
     .dev-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .dev-lbl { color: rgba(255,255,255,0.28); font-size: 11px; width: 26px; text-align: center; }
-    input[type=range] {
-      flex: 1; -webkit-appearance: none; height: 2px;
-      background: rgba(255,255,255,0.12); border-radius: 1px; outline: none; cursor: pointer;
-    }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 15px; height: 15px;
-      border-radius: 50%; background: #35D5FF; cursor: pointer;
-      box-shadow: 0 0 8px rgba(53,213,255,0.45);
-    }
+    input[type=range] { flex: 1; -webkit-appearance: none; height: 2px; background: rgba(255,255,255,0.12); border-radius: 1px; outline: none; cursor: pointer; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #35D5FF; cursor: pointer; box-shadow: 0 0 8px rgba(53,213,255,0.45); }
     .dev-val { color: #35D5FF; font-size: 11px; font-weight: 600; width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
     .dev-btns { display: flex; gap: 8px; }
-    .dev-btn {
-      flex: 1; padding: 8px 4px; border-radius: 9px;
-      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.4); font-size: 11px; font-weight: 500;
-      cursor: pointer; text-align: center; transition: background 0.1s, color 0.1s;
-    }
+    .dev-btn { flex: 1; padding: 8px 4px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.4); font-size: 11px; font-weight: 500; cursor: pointer; text-align: center; transition: background 0.1s, color 0.1s; }
     .dev-btn:hover { background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.75); }
 
+    /* ── Mobile: canvas fills screen, other elements float over it ── */
     @media (max-width: 500px) {
-      .wrapper { position: static; transform: none !important; width: 100%; gap: 0; top: auto; left: auto; }
+      .wrapper { position: static; transform: none !important; width: 100%; gap: 0; }
       .phone { width: 100vw; height: 100svh; border-radius: 0; box-shadow: none; }
+      .screen { position: relative; }
+      #gaugeCanvas {
+        position: absolute; top: 0; left: 0;
+        width: 100% !important; height: 100% !important;
+        margin: 0; touch-action: none;
+      }
       .notch { display: none; }
-      .header { padding-top: calc(env(safe-area-inset-top, 20px) + 12px); }
-      .mode { padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 24px); }
+      .header {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+        padding-top: calc(env(safe-area-inset-top, 14px) + 10px);
+      }
+      .strings {
+        position: absolute;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+        left: 0; right: 0; z-index: 2; margin: 0;
+      }
+      .spacer { display: none; }
+      .mode {
+        position: absolute;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+        left: 0; right: 0; z-index: 2;
+        padding-bottom: 0; gap: 8px;
+      }
       .dev { display: none; }
     }
   </style>
@@ -197,15 +170,26 @@
     const ctx = canvas.getContext('2d');
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
     const isMobile = window.innerWidth <= 500;
-    const CW = isMobile ? window.innerWidth : 390;
-    const CH = Math.round(CW * 300 / 390);
+
+    // Geometry — full-screen on mobile, fixed phone frame on desktop
+    let CW, CH, CX, CY, R_O, R_L, S;
+    if (isMobile) {
+      CW = window.innerWidth;
+      CH = window.innerHeight;
+      S = CW / 360;
+      CX = CW / 2;
+      CY = CH * 0.50;
+      R_O = CW * 0.44;
+      R_L = R_O + 20;
+    } else {
+      CW = 390; CH = 300; S = CW / 360;
+      CX = 180 * S; CY = 205 * S;
+      R_O = 148 * S; R_L = 166 * S;
+    }
+
     canvas.width = CW * DPR; canvas.height = CH * DPR;
     canvas.style.width = CW + 'px'; canvas.style.height = CH + 'px';
     ctx.scale(DPR, DPR);
-
-    const S = CW / 360;
-    const CX = 180 * S, CY = 205 * S;
-    const R_O = 148 * S, R_L = 166 * S;
 
     function pt(cents, r) {
       const θ = cents * Math.PI / 100;
@@ -259,6 +243,7 @@
         }
       }
 
+      // Arc labels
       ctx.fillStyle = '#858B94';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = `400 ${Math.round(11*S)}px -apple-system,sans-serif`;
@@ -267,24 +252,50 @@
         ctx.fillText(n > 0 ? `+${n}` : `${n}`, p.x, p.y);
       }
 
+      // Note letter
+      const noteY = isMobile ? CY - 10 : 196 * S;
+      const noteFontSize = isMobile ? Math.round(96 * S) : Math.round(84 * S);
       ctx.fillStyle = `rgba(245,245,245,${idle ? 0.3 : 1})`;
-      ctx.font = `600 ${Math.round(84*S)}px -apple-system,sans-serif`;
+      ctx.font = `600 ${noteFontSize}px -apple-system,sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-      ctx.fillText(NOTES[selStr], CX, 196*S);
+      ctx.fillText(NOTES[selStr], CX, noteY);
 
+      // Cents label
       if (!idle) {
         const v = smooth, a = Math.abs(v);
         const txt = a < 0.05 ? '0.0 CENTS'
           : v > 0 ? `+${v.toFixed(1)} CENTS`
           : `−${a.toFixed(1)} CENTS`;
+        const centsY = isMobile ? CY + 38 : 233 * S;
         ctx.fillStyle = '#92969D';
         ctx.font = `600 ${Math.round(14*S)}px -apple-system,sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-        ctx.fillText(txt, CX, 233*S);
+        ctx.fillText(txt, CX, centsY);
       }
     }
     requestAnimationFrame(draw);
 
+    // ── Touch: drag finger over arc to set pitch ──
+    function touchToCents(touch) {
+      const rect = canvas.getBoundingClientRect();
+      const x = (touch.clientX - rect.left) * (CW / rect.width);
+      const y = (touch.clientY - rect.top) * (CH / rect.height);
+      const angle = Math.atan2(x - CX, CY - y);
+      return Math.max(-50, Math.min(50, angle * 100 / Math.PI));
+    }
+
+    canvas.addEventListener('touchstart', e => {
+      e.preventDefault();
+      idle = false;
+      targetPitch = touchToCents(e.touches[0]);
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      targetPitch = touchToCents(e.touches[0]);
+    }, { passive: false });
+
+    // Desktop slider controls
     const slider = document.getElementById('pitchSlider');
     const devVal = document.getElementById('devVal');
 
