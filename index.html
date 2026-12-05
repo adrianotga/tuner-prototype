@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Tuner — Design Prototype</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -110,6 +110,15 @@
       cursor: pointer; text-align: center; transition: background 0.1s, color 0.1s;
     }
     .dev-btn:hover { background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.75); }
+
+    @media (max-width: 500px) {
+      .wrapper { position: static; transform: none !important; width: 100%; gap: 0; top: auto; left: auto; }
+      .phone { width: 100vw; height: 100svh; border-radius: 0; box-shadow: none; }
+      .notch { display: none; }
+      .header { padding-top: calc(env(safe-area-inset-top, 20px) + 12px); }
+      .mode { padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 24px); }
+      .dev { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -187,7 +196,9 @@
     const canvas = document.getElementById('gaugeCanvas');
     const ctx = canvas.getContext('2d');
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
-    const CW = 390, CH = 300;
+    const isMobile = window.innerWidth <= 500;
+    const CW = isMobile ? window.innerWidth : 390;
+    const CH = Math.round(CW * 300 / 390);
     canvas.width = CW * DPR; canvas.height = CH * DPR;
     canvas.style.width = CW + 'px'; canvas.style.height = CH + 'px';
     ctx.scale(DPR, DPR);
@@ -307,6 +318,7 @@
     };
 
     function scaleWrapper() {
+      if (window.innerWidth <= 500) return;
       const wrapper = document.querySelector('.wrapper');
       const devH = document.querySelector('.dev').offsetHeight;
       const totalH = 844 + 20 + devH;
