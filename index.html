@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuner — Design Prototype</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #111;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    }
+    .wrapper {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform-origin: center center;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 20px;
+    }
+    .phone {
+      width: 390px; height: 844px; background: #08090B;
+      border-radius: 54px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08),
+                  0 40px 100px rgba(0,0,0,0.75),
+                  inset 0 0 0 1px rgba(255,255,255,0.03);
+      overflow: hidden; position: relative; flex-shrink: 0;
+    }
+    .notch {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 126px; height: 37px; background: #000;
+      border-radius: 0 0 20px 20px; z-index: 10;
+    }
+    .screen {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .header {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 58px 22px 0; flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-btn svg { width: 15px; height: 15px; stroke: #9B9FA6; stroke-width: 1.6; fill: none; stroke-linecap: round; }
+    .tuning-selector { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .tuning-name { color: #EBEBEB; font-size: 15px; font-weight: 500; }
+    .tuning-caret { color: #696D74; font-size: 9px; margin-top: 1px; }
+    .ref-pitch { color: #696D74; font-size: 13px; font-weight: 500; letter-spacing: 0.3px; }
+    #gaugeCanvas { flex-shrink: 0; display: block; margin-top: 6px; }
+    .strings {
+      width: 100%; display: flex; justify-content: space-around;
+      padding: 0 20px; flex-shrink: 0; margin-top: 12px;
+    }
+    .str {
+      color: #51545A; font-size: 19px; font-weight: 400;
+      cursor: pointer; padding: 6px 0; letter-spacing: 0.3px;
+      min-width: 36px; text-align: center;
+      transition: color 0.15s, font-size 0.15s, font-weight 0.15s;
+    }
+    .str.active { color: #F5F5F5; font-size: 27px; font-weight: 500; }
+    .spacer { flex: 1; }
+    .mode {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      padding-bottom: 44px; flex-shrink: 0;
+    }
+    .mode-row { display: flex; align-items: center; gap: 28px; }
+    .mode-btn {
+      color: #51545A; font-size: 15px; font-weight: 400;
+      cursor: pointer; position: relative; padding-bottom: 4px;
+      transition: color 0.15s;
+    }
+    .mode-btn.active { color: #EBEBEB; font-weight: 500; }
+    .mode-btn.active::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1.5px; background: #EBEBEB; border-radius: 1px;
+    }
+    .arrow-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .arrow-btn svg { width: 16px; height: 16px; stroke: #8A8E95; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .dev {
+      width: 390px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09); border-radius: 18px;
+      padding: 18px 20px; flex-shrink: 0;
+    }
+    .dev-title { color: rgba(255,255,255,0.22); font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
+    .dev-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .dev-lbl { color: rgba(255,255,255,0.28); font-size: 11px; width: 26px; text-align: center; }
+    input[type=range] {
+      flex: 1; -webkit-appearance: none; height: 2px;
+      background: rgba(255,255,255,0.12); border-radius: 1px; outline: none; cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 15px; height: 15px;
+      border-radius: 50%; background: #35D5FF; cursor: pointer;
+      box-shadow: 0 0 8px rgba(53,213,255,0.45);
+    }
+    .dev-val { color: #35D5FF; font-size: 11px; font-weight: 600; width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+    .dev-btns { display: flex; gap: 8px; }
+    .dev-btn {
+      flex: 1; padding: 8px 4px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.4); font-size: 11px; font-weight: 500;
+      cursor: pointer; text-align: center; transition: background 0.1s, color 0.1s;
+    }
+    .dev-btn:hover { background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.75); }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="header">
+          <div class="icon-btn">
+            <svg viewBox="0 0 15 12">
+              <line x1="0" y1="1" x2="15" y2="1"/>
+              <line x1="0" y1="6" x2="15" y2="6"/>
+              <line x1="0" y1="11" x2="15" y2="11"/>
+            </svg>
+          </div>
+          <div class="tuning-selector">
+            <span class="tuning-name">Standard</span>
+            <span class="tuning-caret">▾</span>
+          </div>
+          <div class="ref-pitch">A440</div>
+        </div>
+
+        <canvas id="gaugeCanvas"></canvas>
+
+        <div class="strings">
+          <div class="str" data-i="0">E</div>
+          <div class="str" data-i="1">A</div>
+          <div class="str active" data-i="2">D</div>
+          <div class="str" data-i="3">G</div>
+          <div class="str" data-i="4">B</div>
+          <div class="str" data-i="5">E</div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="mode">
+          <div class="mode-row">
+            <span class="mode-btn active" id="mAuto">Auto</span>
+            <span class="mode-btn" id="mManual">Manual</span>
+          </div>
+          <div class="arrow-btn">
+            <svg viewBox="0 0 16 16"><polyline points="4,6 8,11 12,6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dev">
+      <div class="dev-title">Prototype Controls</div>
+      <div class="dev-row">
+        <span class="dev-lbl">−50</span>
+        <input type="range" id="pitchSlider" min="-50" max="50" step="0.5" value="0">
+        <span class="dev-lbl">+50</span>
+        <span class="dev-val" id="devVal">+0.0</span>
+      </div>
+      <div class="dev-btns">
+        <div class="dev-btn" id="bFlat">Flat −30</div>
+        <div class="dev-btn" id="bTune">In Tune</div>
+        <div class="dev-btn" id="bSharp">Sharp +30</div>
+        <div class="dev-btn" id="bIdle">Idle</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const NOTES = ['E','A','D','G','B','E'];
+    let selStr = 2;
+    let targetPitch = 0;
+    let smooth = 0;
+    let idle = false;
+    let locked = false;
+    let lockAmt = 0;
+    let lastT = performance.now();
+
+    const canvas = document.getElementById('gaugeCanvas');
+    const ctx = canvas.getContext('2d');
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const CW = 390, CH = 300;
+    canvas.width = CW * DPR; canvas.height = CH * DPR;
+    canvas.style.width = CW + 'px'; canvas.style.height = CH + 'px';
+    ctx.scale(DPR, DPR);
+
+    const S = CW / 360;
+    const CX = 180 * S, CY = 205 * S;
+    const R_O = 148 * S, R_L = 166 * S;
+
+    function pt(cents, r) {
+      const θ = cents * Math.PI / 100;
+      return { x: CX + r * Math.sin(θ), y: CY - r * Math.cos(θ) };
+    }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function draw(now) {
+      requestAnimationFrame(draw);
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      smooth = lerp(smooth, targetPitch, 1 - Math.pow(0.001, dt * 12));
+
+      const disp = idle ? 999 : smooth;
+      if (!locked && Math.abs(disp) <= 2) locked = true;
+      if (locked && Math.abs(disp) > 3) locked = false;
+      lockAmt = lerp(lockAmt, locked ? 1 : 0, 1 - Math.pow(0.001, dt * 20));
+
+      ctx.clearRect(0, 0, CW, CH);
+      const ec = idle ? 999 : (locked ? 0 : smooth);
+
+      for (let n = -50; n <= 50; n += 2) {
+        const d = n - ec;
+        const len = idle ? 15 : (15 + 17 * Math.exp(-(d / 8) ** 2));
+        const opa = idle ? 0.22 : (0.25 + 0.55 * Math.exp(-(d / 12) ** 2));
+        const r_i = R_O - len * S;
+        const o = pt(n, R_O), i = pt(n, r_i);
+        const cyan = n === 0 && lockAmt > 0.01;
+        const lw = n === 0
+          ? lerp(3, 4.5, lockAmt) * S
+          : ((!idle && Math.abs(d) < 1) ? 3 : n % 10 === 0 ? 2.4 : 2) * S;
+
+        ctx.lineCap = 'round';
+
+        if (cyan) {
+          [[18,0.025],[13,0.05],[9,0.09],[6.5,0.18]].forEach(([w,a]) => {
+            ctx.beginPath(); ctx.moveTo(i.x,i.y); ctx.lineTo(o.x,o.y);
+            ctx.strokeStyle = `rgba(38,201,255,${a*lockAmt})`;
+            ctx.lineWidth = w*S; ctx.stroke();
+          });
+          ctx.beginPath(); ctx.moveTo(i.x,i.y); ctx.lineTo(o.x,o.y);
+          ctx.strokeStyle = `rgba(53,213,255,${lockAmt})`; ctx.lineWidth = lw; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(i.x,i.y); ctx.lineTo(o.x,o.y);
+          ctx.strokeStyle = `rgba(180,243,255,${lockAmt*0.85})`; ctx.lineWidth = 1.3*S; ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.moveTo(i.x,i.y); ctx.lineTo(o.x,o.y);
+          ctx.strokeStyle = (!idle && Math.abs(d) < 1)
+            ? `rgba(255,255,255,${opa})` : `rgba(173,179,187,${opa})`;
+          ctx.lineWidth = lw; ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = '#858B94';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `400 ${Math.round(11*S)}px -apple-system,sans-serif`;
+      for (let n = -50; n <= 50; n += 10) {
+        const p = pt(n, R_L);
+        ctx.fillText(n > 0 ? `+${n}` : `${n}`, p.x, p.y);
+      }
+
+      ctx.fillStyle = `rgba(245,245,245,${idle ? 0.3 : 1})`;
+      ctx.font = `600 ${Math.round(84*S)}px -apple-system,sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(NOTES[selStr], CX, 196*S);
+
+      if (!idle) {
+        const v = smooth, a = Math.abs(v);
+        const txt = a < 0.05 ? '0.0 CENTS'
+          : v > 0 ? `+${v.toFixed(1)} CENTS`
+          : `−${a.toFixed(1)} CENTS`;
+        ctx.fillStyle = '#92969D';
+        ctx.font = `600 ${Math.round(14*S)}px -apple-system,sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(txt, CX, 233*S);
+      }
+    }
+    requestAnimationFrame(draw);
+
+    const slider = document.getElementById('pitchSlider');
+    const devVal = document.getElementById('devVal');
+
+    slider.addEventListener('input', () => {
+      const v = parseFloat(slider.value);
+      idle = false; targetPitch = v;
+      devVal.textContent = (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
+    });
+
+    document.getElementById('bFlat').onclick = () => { idle=false; targetPitch=-30; slider.value=-30; devVal.textContent='−30.0'; };
+    document.getElementById('bTune').onclick = () => { idle=false; targetPitch=0; slider.value=0; devVal.textContent='+0.0'; };
+    document.getElementById('bSharp').onclick = () => { idle=false; targetPitch=30; slider.value=30; devVal.textContent='+30.0'; };
+    document.getElementById('bIdle').onclick = () => { idle=true; locked=false; slider.value=0; devVal.textContent='0.0'; };
+
+    document.querySelectorAll('.str').forEach(el => {
+      el.onclick = () => {
+        document.querySelectorAll('.str').forEach(s => s.classList.remove('active'));
+        el.classList.add('active'); selStr = +el.dataset.i;
+        document.getElementById('mManual').classList.add('active');
+        document.getElementById('mAuto').classList.remove('active');
+      };
+    });
+
+    document.getElementById('mAuto').onclick = () => {
+      document.getElementById('mAuto').classList.add('active');
+      document.getElementById('mManual').classList.remove('active');
+    };
+    document.getElementById('mManual').onclick = () => {
+      document.getElementById('mManual').classList.add('active');
+      document.getElementById('mAuto').classList.remove('active');
+    };
+
+    function scaleWrapper() {
+      const wrapper = document.querySelector('.wrapper');
+      const devH = document.querySelector('.dev').offsetHeight;
+      const totalH = 844 + 20 + devH;
+      const sc = Math.min(
+        window.innerWidth * 0.95 / 390,
+        window.innerHeight * 0.98 / totalH,
+        1
+      );
+      wrapper.style.transform = `translate(-50%, -50%) scale(${sc})`;
+    }
+    scaleWrapper();
+    window.addEventListener('resize', scaleWrapper);
+  </script>
+</body>
+</html>
